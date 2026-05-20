@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CyberSnake: Neon Genesis</title>
+    <!-- Google Fonts: Orbitron for Sci-Fi theme, Rajdhani for HUD -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- PWA settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#07030f">
+    
+    <!-- iOS meta tags for native-like feel -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CyberSnake">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background grid effect -->
+        <div class="grid-overlay"></div>
+
+        <!-- HUD (Heads-Up Display) / Score Board -->
+        <header class="hud-panel">
+            <div class="score-box">
+                <span class="hud-label">SKOR</span>
+                <span id="score" class="hud-value">0000</span>
+            </div>
+            <div class="logo-box">
+                <h1 class="logo-text">CYBER<span class="glow-text">SNAKE</span></h1>
+                <div class="status-indicator-bar">
+                    <span id="status-text">SYSTEM: ONLINE</span>
+                </div>
+            </div>
+            <div class="score-box align-right">
+                <span class="hud-label">REKOR</span>
+                <span id="high-score" class="hud-value">0000</span>
+            </div>
+        </header>
+
+        <!-- Main Game Board Container -->
+        <main class="game-container">
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+                
+                <!-- Start / Game Over Screen Overlay -->
+                <div id="screen-overlay" class="overlay active">
+                    <div class="overlay-content">
+                        <h2 id="overlay-title" class="neon-title">NEON GENESIS</h2>
+                        <p id="overlay-desc" class="neon-desc">Yılanı kontrol et, neon diskleri topla ve özel güçleri ele geçir!</p>
+                        
+                        <!-- Power-ups Legend in Start Screen -->
+                        <div class="legend-container">
+                            <div class="legend-item">
+                                <span class="legend-dot cyan"></span>
+                                <span>Flash: 2x Hız & Skor</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot purple"></span>
+                                <span>Time-warp: Ağır Çekim</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot gold"></span>
+                                <span>Kalkan: Çarpmaya Koruma</span>
+                            </div>
+                        </div>
+
+                        <button id="start-btn" class="neon-btn">SİSTEMİ BAŞLAT</button>
+                    </div>
+                </div>
+
+                <!-- Active Power-up Display Overlay (HUD in Canvas) -->
+                <div id="powerup-badge" class="powerup-badge hidden">
+                    <span id="powerup-icon">⚡</span>
+                    <span id="powerup-name">POWERUP ACTIVE</span>
+                    <div class="progress-bar-container">
+                        <div id="powerup-progress" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Controls Panel (Virtual D-pad for mobile) -->
+        <footer class="controls-panel">
+            <div class="utility-buttons">
+                <button id="audio-toggle" class="util-btn" title="Sesi Aç/Kapat">
+                    <span class="icon">🔊</span>
+                </button>
+                <button id="pause-btn" class="util-btn" title="Oyunu Duraklat" disabled>
+                    <span class="icon">⏸</span>
+                </button>
+            </div>
+
+            <!-- D-Pad Grid -->
+            <div class="dpad-container">
+                <button id="btn-up" class="dpad-btn up">▲</button>
+                <div class="dpad-middle-row">
+                    <button id="btn-left" class="dpad-btn left">◀</button>
+                    <div class="dpad-center"></div>
+                    <button id="btn-right" class="dpad-btn right">▶</button>
+                </div>
+                <button id="btn-down" class="dpad-btn down">▼</button>
+            </div>
+            
+            <div class="helper-text">
+                Mobil: Kaydır veya D-Pad kullan | Masaüstü: Yön Tuşları / WASD
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

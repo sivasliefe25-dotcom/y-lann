@@ -1,0 +1,494 @@
+/* CyberSnake: Neon Genesis Style Sheet */
+
+:root {
+    --bg-dark: #07030f;
+    --bg-panel: rgba(18, 10, 36, 0.7);
+    --border-glow: rgba(0, 240, 255, 0.3);
+    
+    /* Neon Colors */
+    --neon-cyan: #00f0ff;
+    --neon-pink: #ff007f;
+    --neon-purple: #bd00ff;
+    --neon-gold: #ffbd00;
+    --neon-green: #39ff14;
+    
+    /* Shadows */
+    --glow-cyan: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+    --glow-pink: 0 0 10px rgba(255, 0, 127, 0.6), 0 0 20px rgba(255, 0, 127, 0.3);
+    --glow-purple: 0 0 10px rgba(189, 0, 255, 0.6), 0 0 20px rgba(189, 0, 255, 0.3);
+    --glow-gold: 0 0 10px rgba(255, 189, 0, 0.6), 0 0 20px rgba(255, 189, 0, 0.3);
+    --glow-green: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 20px rgba(57, 255, 20, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+    height: 100vh;
+    height: -webkit-fill-available; /* Mobile safari fix */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background grid effect */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.grid-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, var(--bg-dark) 80%);
+}
+
+/* App Main Container */
+.app-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    z-index: 2;
+}
+
+/* HUD Panel */
+.hud-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 10px 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+
+.logo-box {
+    text-align: center;
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.glow-text {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.status-indicator-bar {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--neon-green);
+    text-shadow: var(--glow-green);
+    margin-top: 2px;
+    text-transform: uppercase;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 70px;
+}
+
+.align-right {
+    text-align: right;
+    align-items: flex-end;
+}
+
+.hud-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 1px;
+}
+
+.hud-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* Game Area Container */
+.game-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    min-height: 0; /* Important for flex child sizing */
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #0b0718;
+    border: 2px solid var(--neon-pink);
+    border-radius: 12px;
+    box-shadow: var(--glow-pink), 0 10px 30px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Screen Overlay Style (Start/Game Over Screens) */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 3, 15, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 20px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.neon-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 10px;
+}
+
+.neon-title.game-over {
+    color: var(--neon-pink);
+    text-shadow: var(--glow-pink);
+}
+
+.neon-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Legend detailing power-ups */
+.legend-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.cyan { background-color: var(--neon-cyan); box-shadow: var(--glow-cyan); }
+.legend-dot.purple { background-color: var(--neon-purple); box-shadow: var(--glow-purple); }
+.legend-dot.gold { background-color: var(--neon-gold); box-shadow: var(--glow-gold); }
+
+.neon-btn {
+    font-family: 'Orbitron', sans-serif;
+    background: transparent;
+    color: #fff;
+    border: 2px solid var(--neon-green);
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(57, 255, 20, 0.2), var(--glow-green);
+    transition: all 0.2s ease;
+}
+
+.neon-btn:hover {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-green);
+}
+
+.neon-btn:active {
+    transform: scale(0.95);
+}
+
+/* Active Powerup Badge overlay inside canvas container */
+.powerup-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(7, 3, 15, 0.85);
+    border: 1px solid #fff;
+    border-radius: 20px;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 5;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.powerup-badge.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.powerup-badge.cyan { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: var(--glow-cyan); }
+.powerup-badge.purple { border-color: var(--neon-purple); color: var(--neon-purple); box-shadow: var(--glow-purple); }
+.powerup-badge.gold { border-color: var(--neon-gold); color: var(--neon-gold); box-shadow: var(--glow-gold); }
+
+.progress-bar-container {
+    width: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 100%;
+    background-color: currentColor;
+    transition: width 0.1s linear;
+}
+
+/* Bottom controls panel containing utility buttons and D-Pad */
+.controls-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 12px 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.utility-buttons {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.util-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.util-btn:not(:disabled):hover {
+    background: rgba(0, 240, 255, 0.15);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.util-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* D-Pad controls design */
+.dpad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: 160px;
+    height: 160px;
+}
+
+.dpad-btn {
+    background: rgba(18, 10, 36, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dpad-btn:active {
+    background: rgba(0, 240, 255, 0.2);
+    border-color: var(--neon-cyan);
+    color: #fff;
+    box-shadow: var(--glow-cyan);
+    transform: scale(0.95);
+}
+
+.dpad-btn.up {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px 12px 6px 6px;
+}
+
+.dpad-middle-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 50px;
+    margin: 5px 0;
+}
+
+.dpad-btn.left {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px 6px 6px 12px;
+}
+
+.dpad-btn.right {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px 12px 12px 6px;
+}
+
+.dpad-center {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.dpad-btn.down {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px 6px 12px 12px;
+}
+
+.helper-text {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Portrait & Landscape adjustments */
+@media (max-height: 650px) {
+    .app-container {
+        padding: 5px;
+        gap: 5px;
+    }
+    .hud-panel {
+        padding: 6px 10px;
+        margin-bottom: 2px;
+    }
+    .logo-text {
+        font-size: 1rem;
+    }
+    .hud-value {
+        font-size: 1.1rem;
+    }
+    .canvas-wrapper {
+        max-width: 280px;
+        max-height: 280px;
+        margin: 0 auto;
+    }
+    .controls-panel {
+        padding: 5px 10px;
+        gap: 5px;
+    }
+    .dpad-container {
+        width: 120px;
+        height: 120px;
+    }
+    .dpad-btn {
+        font-size: 1rem;
+    }
+    .dpad-btn.up, .dpad-btn.down, .dpad-btn.left, .dpad-btn.right, .dpad-middle-row, .dpad-center {
+        height: 36px;
+    }
+    .dpad-btn.up, .dpad-btn.down, .dpad-btn.left, .dpad-btn.right {
+        width: 36px;
+    }
+}
